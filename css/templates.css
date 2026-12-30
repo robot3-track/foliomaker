@@ -1,0 +1,259 @@
+/* ==========================================================================
+   FOLIO PRESS — CERTIFICATE TEMPLATES (PURE CSS)
+   Each template overrides structural rhythm and accents using CSS properties.
+   To add a new template: copy a block below and register it in js/templates.js.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Academic Honor — Archival cream, double antique gold frame
+   -------------------------------------------------------------------------- */
+.cert-sheet.tpl-academic-honor {
+  --cert-outer-pad: 30px;
+  --cert-inner-pad: 46px 68px;
+}
+
+.cert-sheet.tpl-academic-honor::before {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  border: 1px solid var(--cert-accent);
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.cert-sheet.tpl-academic-honor .cert-recipient {
+  border-bottom: 1.5px solid var(--cert-accent);
+}
+
+/* --------------------------------------------------------------------------
+   2. Modern Executive — Architectural edge accents & crisp contemporary grid
+   -------------------------------------------------------------------------- */
+.cert-sheet.tpl-modern-executive {
+  --cert-outer-pad: 34px;
+  --cert-inner-pad: 48px 72px;
+  text-align: left;
+}
+
+.cert-sheet.tpl-modern-executive::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 24px;
+  height: 100%;
+  background: var(--cert-accent);
+  pointer-events: none;
+}
+
+.cert-sheet.tpl-modern-executive::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 140px;
+  height: 8px;
+  background: var(--cert-accent);
+  pointer-events: none;
+}
+
+.cert-sheet.tpl-modern-executive .cert-frame-inner {
+  align-items: flex-start;
+  padding-left: 78px;
+}
+
+.cert-sheet.tpl-modern-executive .cert-header-band,
+.cert-sheet.tpl-modern-executive .cert-title-block,
+.cert-sheet.tpl-modern-executive .cert-body-band {
+  align-items: flex-start;
+}
+
+.cert-sheet.tpl-modern-executive .cert-title {
+  text-transform: none;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+.cert-sheet.tpl-modern-executive .cert-divider {
+  width: 96px;
+}
+
+.cert-sheet.tpl-modern-executive .cert-divider-mark {
+  display: none;
+}
+
+.cert-sheet.tpl-modern-executive .cert-divider-line {
+  height: 3px;
+  opacity: 1;
+}
+
+.cert-sheet.tpl-modern-executive .cert-recipient {
+  padding-left: 0;
+  padding-right: 0;
+  min-width: 0;
+  border-bottom: 2px solid var(--cert-accent);
+}
+
+.cert-sheet.tpl-modern-executive .cert-description {
+  max-width: 680px;
+  text-wrap: pretty;
+}
+
+.cert-sheet.tpl-modern-executive .cert-sig-block {
+  align-items: flex-start;
+}
+
+.cert-sheet.tpl-modern-executive .cert-sig-visual {
+  justify-content: flex-start;
+}
+
+.cert-sheet.tpl-modern-executive .cert-meta-strip {
+  justify-content: flex-start;
+}
+
+/* --------------------------------------------------------------------------
+   3. Editorial Laurel — High-contrast ivory monograph serif rhythm
+   -------------------------------------------------------------------------- */
+.cert-sheet.tpl-editorial-laurel {
+  --cert-outer-pad: 36px;
+  --cert-inner-pad: 44px 72px;
+}
+
+.cert-sheet.tpl-editorial-laurel .cert-title {
+  text-transform: none;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.cert-sheet.tpl-editorial-laurel .cert-org {
+  font-family: var(--cert-font-body);
+  font-size: 12px;
+  letter-spacing: 0.28em;
+}
+
+.cert-sheet.tpl-editorial-laurel .cert-recipient {
+  font-style: italic;
+  border-bottom: 1px solid var(--cert-accent);
+}
+
+.cert-sheet.tpl-editorial-laurel .cert-divider {
+  width: 180px;
+}
+
+/* --------------------------------------------------------------------------
+   4. Midnight Gala — Deep slate stock with brushed champagne gold rules
+   -------------------------------------------------------------------------- */
+.cert-sheet.tpl-midnight-gala {
+  --cert-outer-pad: 28px;
+  --cert-inner-pad: 48px 66px;
+}
+
+.cert-sheet.tpl-midnight-gala::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(212, 175, 106, 0.14), transparent 56%),
+    radial-gradient(ellipse at 50% 100%, rgba(212, 175, 106, 0.1), transparent 52%);
+  pointer-events: none;
+}
+
+.cert-sheet.tpl-midnight-gala .cert-org,
+.cert-sheet.tpl-midnight-gala .cert-title {
+  color: var(--cert-accent);
+}
+
+.cert-sheet.tpl-midnight-gala .cert-recipient {
+  border-bottom: 1px solid var(--cert-accent);
+  color: var(--cert-ink);
+}
+
+/* --------------------------------------------------------------------------
+   5. Atelier Minimal — Swiss hairline grid, forest ink, generous air
+   -------------------------------------------------------------------------- */
+.cert-sheet.tpl-atelier-minimal {
+  --cert-outer-pad: 40px;
+  --cert-inner-pad: 44px 56px;
+}
+
+.cert-sheet.tpl-atelier-minimal::after {
+  content: '';
+  position: absolute;
+  left: 40px;
+  right: 40px;
+  bottom: 40px;
+  height: 6px;
+  background: var(--cert-accent);
+  pointer-events: none;
+}
+
+.cert-sheet.tpl-atelier-minimal .cert-org {
+  font-family: var(--cert-font-body);
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  color: var(--cert-muted);
+}
+
+.cert-sheet.tpl-atelier-minimal .cert-title {
+  text-transform: none;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.cert-sheet.tpl-atelier-minimal .cert-recipient {
+  border-bottom: 1px solid var(--cert-accent-soft);
+}
+
+.cert-sheet.tpl-atelier-minimal .cert-divider {
+  width: 64px;
+}
+
+.cert-sheet.tpl-atelier-minimal .cert-divider-mark {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   6. Artisan Guild — Sandstone heritage arch frame & diamond dividers
+   -------------------------------------------------------------------------- */
+.cert-sheet.tpl-artisan-guild {
+  --cert-outer-pad: 26px;
+  --cert-inner-pad: 48px 66px;
+}
+
+.cert-sheet.tpl-artisan-guild::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(135deg, rgba(145, 75, 42, 0.05) 0%, transparent 45%),
+    linear-gradient(315deg, rgba(145, 75, 42, 0.06) 0%, transparent 45%);
+  pointer-events: none;
+}
+
+.cert-sheet.tpl-artisan-guild .cert-frame-inner::before,
+.cert-sheet.tpl-artisan-guild .cert-frame-inner::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 110px;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--cert-accent),
+    transparent
+  );
+  pointer-events: none;
+}
+
+.cert-sheet.tpl-artisan-guild .cert-frame-inner::before {
+  top: 22px;
+}
+
+.cert-sheet.tpl-artisan-guild .cert-frame-inner::after {
+  bottom: 22px;
+}
+
+.cert-sheet.tpl-artisan-guild .cert-recipient {
+  border-bottom: 1.5px solid var(--cert-accent);
+}

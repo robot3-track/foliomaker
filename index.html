@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Folio Press</title>
+    <meta
+      name="description"
+      content="Create, customize, and download print-ready PDF certificates using pure HTML and CSS templates."
+    />
+    <meta property="og:title" content="Folio Press" />
+    <meta
+      property="og:description"
+      content="Create, customize, and download print-ready PDF certificates using pure HTML and CSS templates."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#1E3A5F" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231E3A5F'/%3E%3Crect x='5' y='7' width='22' height='18' rx='2' fill='none' stroke='%23F4F1EA' stroke-width='1.8'/%3E%3Cline x1='9.5' y1='12.5' x2='22.5' y2='12.5' stroke='%23F4F1EA' stroke-width='1.6' stroke-linecap='round'/%3E%3Cline x1='9.5' y1='16.5' x2='17.5' y2='16.5' stroke='%23D4AF6A' stroke-width='1.5' stroke-linecap='round'/%3E%3Ccircle cx='21' cy='19.5' r='3' fill='%23D4AF6A'/%3E%3C/svg%3E"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Fonts: Studio UI (Plus Jakarta Sans, DM Sans, JetBrains Mono) + Certificate Faces -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Modular CSS Architecture -->
+    <link rel="stylesheet" href="./css/tokens.css" />
+    <link rel="stylesheet" href="./css/layout.css" />
+    <link rel="stylesheet" href="./css/editor.css" />
+    <link rel="stylesheet" href="./css/certificate.css" />
+    <link rel="stylesheet" href="./css/templates.css" />
+    <link rel="stylesheet" href="./css/print.css" />
+
+    <!-- Dynamic @page rule updated automatically before printing -->
+    <style id="dynamic-page-style">
+      @page {
+        size: letter landscape;
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app-shell">
+      <!-- Top Bar (3-zone contract: Wordmark · 4 Links · 1 Primary Action) -->
+      <header class="app-header">
+        <a href="#top" class="brand-wordmark" id="brand-home">Folio Press</a>
+
+        <nav class="header-nav" aria-label="Primary">
+          <button type="button" class="header-nav-link is-active" data-nav-tab="templates">
+            Templates
+          </button>
+          <button type="button" class="header-nav-link" data-nav-tab="content">
+            Content
+          </button>
+          <button type="button" class="header-nav-link" data-nav-tab="style">
+            Style
+          </button>
+          <button type="button" class="header-nav-link" id="open-print-guide">
+            Print Guide
+          </button>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" class="btn btn-primary" id="open-export-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            Download PDF
+          </button>
+        </div>
+      </header>
+
+      <!-- Mobile View Switcher (visible under 780px) -->
+      <div class="mobile-view-switch" role="tablist" aria-label="Workspace view">
+        <button type="button" class="mobile-view-btn is-active" data-mobile-switch="preview" role="tab" aria-selected="true">
+          Preview
+        </button>
+        <button type="button" class="mobile-view-btn" data-mobile-switch="editor" role="tab" aria-selected="false">
+          Customize
+        </button>
+      </div>
+
+      <!-- Main Studio Workspace -->
+      <main class="workspace" id="workspace" data-mobile-view="preview">
+        <!-- Left Inspector Rail -->
+        <aside class="inspector" aria-label="Certificate editor">
+          <div class="inspector-tabs" role="tablist" aria-label="Editor sections">
+            <button type="button" class="inspector-tab is-active" data-tab="templates" role="tab" aria-selected="true">
+              Templates
+            </button>
+            <button type="button" class="inspector-tab" data-tab="content" role="tab" aria-selected="false">
+              Content
+            </button>
+            <button type="button" class="inspector-tab" data-tab="style" role="tab" aria-selected="false">
+              Style
+            </button>
+            <button type="button" class="inspector-tab" data-tab="saved" role="tab" aria-selected="false">
+              Saved
+            </button>
+          </div>
+
+          <div class="inspector-scroll">
+            <!-- TAB 1: TEMPLATES -->
+            <section class="inspector-pane is-active" data-pane="templates" aria-label="Certificate templates">
+              <div class="segmented filter-row" role="group" aria-label="Filter templates">
+                <button type="button" class="segmented-btn is-active" data-filter="all">All</button>
+                <button type="button" class="segmented-btn" data-filter="classic">Classic</button>
+                <button type="button" class="segmented-btn" data-filter="modern">Modern</button>
+                <button type="button" class="segmented-btn" data-filter="formal">Formal</button>
+              </div>
+              <div class="template-grid" id="template-grid"></div>
+            </section>
+
+            <!-- TAB 2: CONTENT -->
+            <section class="inspector-pane" data-pane="content" aria-label="Certificate text content">
+              <div class="panel-section">
+                <h2 class="section-heading">Header &amp; Title</h2>
+                <div class="field-group">
+                  <label class="field-label" for="input-org">Organization or Issuer</label>
+                  <input class="field-input" id="input-org" type="text" data-bind="organization" placeholder="e.g. Hawthorne Institute" />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="input-title">Certificate Title</label>
+                  <input class="field-input" id="input-title" type="text" data-bind="title" placeholder="Certificate of Achievement" />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="input-subtitle">Lead-in Line</label>
+                  <input class="field-input" id="input-subtitle" type="text" data-bind="subtitle" placeholder="This is proudly presented to" />
+                </div>
+              </div>
+
+              <div class="panel-section">
+                <h2 class="section-heading">Recipient &amp; Citation</h2>
+                <div class="field-group">
+                  <label class="field-label" for="input-recipient">Recipient Name</label>
+                  <input class="field-input" id="input-recipient" type="text" data-bind="recipient" placeholder="Full Name" />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="input-body">Achievement Statement</label>
+                  <textarea class="field-textarea" id="input-body" data-bind="description" rows="4" placeholder="Describe the accomplishment or recognition"></textarea>
+                </div>
+              </div>
+
+              <div class="panel-section">
+                <h2 class="section-heading">Date &amp; Reference</h2>
+                <div class="field-row">
+                  <div class="field-group">
+                    <div class="field-label-row">
+                      <label class="field-label" for="input-date">Issue Date</label>
+                      <button type="button" class="field-action-link" id="btn-set-today">Today</button>
+                    </div>
+                    <input class="field-input" id="input-date" type="text" data-bind="date" placeholder="December 29, 2026" />
+                  </div>
+                  <div class="field-group">
+                    <div class="field-label-row">
+                      <label class="field-label" for="input-cert-id">Certificate ID</label>
+                      <button type="button" class="field-action-link" id="btn-gen-id">New ID</button>
+                    </div>
+                    <input class="field-input tabular-nums" id="input-cert-id" type="text" data-bind="certId" placeholder="FP-2026-4821" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="panel-section">
+                <h2 class="section-heading">Primary Signatory</h2>
+                <div class="field-row">
+                  <div class="field-group">
+                    <label class="field-label" for="input-sig1-name">Name</label>
+                    <input class="field-input" id="input-sig1-name" type="text" data-bind="sig1Name" />
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="input-sig1-title">Title / Role</label>
+                    <input class="field-input" id="input-sig1-title" type="text" data-bind="sig1Title" />
+                  </div>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="upload-sig1">Signature Image (Optional PNG)</label>
+                  <div class="upload-row">
+                    <label class="upload-btn" for="upload-sig1">Upload signature</label>
+                    <input class="sr-only" type="file" id="upload-sig1" accept="image/png,image/jpeg,image/webp,image/svg+xml" />
+                    <img id="preview-sig1" class="upload-preview" alt="Primary signature preview" hidden />
+                    <button type="button" class="btn btn-ghost btn-sm" id="clear-sig1" hidden>Remove</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="panel-section">
+                <div class="section-heading">
+                  <span>Second Signatory</span>
+                  <label class="toggle-switch" aria-label="Show second signatory">
+                    <input type="checkbox" id="toggle-sig2" data-bind-bool="showSig2" />
+                    <span class="toggle-track"></span>
+                  </label>
+                </div>
+                <div id="sig2-fields">
+                  <div class="field-row">
+                    <div class="field-group">
+                      <label class="field-label" for="input-sig2-name">Name</label>
+                      <input class="field-input" id="input-sig2-name" type="text" data-bind="sig2Name" />
+                    </div>
+                    <div class="field-group">
+                      <label class="field-label" for="input-sig2-title">Title / Role</label>
+                      <input class="field-input" id="input-sig2-title" type="text" data-bind="sig2Title" />
+                    </div>
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="upload-sig2">Signature Image (Optional PNG)</label>
+                    <div class="upload-row">
+                      <label class="upload-btn" for="upload-sig2">Upload signature</label>
+                      <input class="sr-only" type="file" id="upload-sig2" accept="image/png,image/jpeg,image/webp,image/svg+xml" />
+                      <img id="preview-sig2" class="upload-preview" alt="Secondary signature preview" hidden />
+                      <button type="button" class="btn btn-ghost btn-sm" id="clear-sig2" hidden>Remove</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="panel-section">
+                <h2 class="section-heading">Logo &amp; Seal</h2>
+                <div class="field-group">
+                  <label class="field-label" for="upload-logo">Organization Logo</label>
+                  <div class="upload-row">
+                    <label class="upload-btn" for="upload-logo">Upload logo image</label>
+                    <input class="sr-only" type="file" id="upload-logo" accept="image/png,image/jpeg,image/webp,image/svg+xml" />
+                    <img id="preview-logo" class="upload-preview" alt="Organization logo preview" hidden />
+                    <button type="button" class="btn btn-ghost btn-sm" id="clear-logo" hidden>Remove</button>
+                  </div>
+                </div>
+                <div class="field-row">
+                  <div class="field-group">
+                    <label class="field-label" for="select-seal-style">Seal Emblem</label>
+                    <select class="field-select" id="select-seal-style" data-bind="sealStyle">
+                      <option value="laurel">Laurel Wreath</option>
+                      <option value="medallion">Starburst Medallion</option>
+                      <option value="ring">Minimal Monogram</option>
+                      <option value="wax">Ribbon Seal</option>
+                      <option value="none">None</option>
+                    </select>
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="input-seal-text">Seal Text</label>
+                    <input class="field-input" id="input-seal-text" type="text" maxlength="16" data-bind="sealText" placeholder="HONOR" />
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- TAB 3: STYLE -->
+            <section class="inspector-pane" data-pane="style" aria-label="Certificate design and styling">
+              <div class="panel-section">
+                <h2 class="section-heading">Paper Format</h2>
+                <div class="field-group">
+                  <span class="field-label">Page Size</span>
+                  <div class="segmented" role="group" aria-label="Page size">
+                    <button type="button" class="segmented-btn is-active" data-paper="letter">US Letter</button>
+                    <button type="button" class="segmented-btn" data-paper="a4">A4 Print</button>
+                  </div>
+                </div>
+                <div class="field-group">
+                  <span class="field-label">Orientation</span>
+                  <div class="segmented" role="group" aria-label="Page orientation">
+                    <button type="button" class="segmented-btn is-active" data-orientation="landscape">Landscape</button>
+                    <button type="button" class="segmented-btn" data-orientation="portrait">Portrait</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="panel-section">
+                <h2 class="section-heading">Color Palette</h2>
+                <div class="palette-grid" id="palette-grid"></div>
+                <div class="color-picker-grid">
+                  <label class="color-field" title="Paper background">
+                    <input class="color-input" type="color" id="color-bg" data-bind="bgColor" />
+                    <div>
+                      <div class="field-label">Paper</div>
+                      <div class="color-hex" id="hex-bg">#FBF8F1</div>
+                    </div>
+                  </label>
+                  <label class="color-field" title="Primary ink text">
+                    <input class="color-input" type="color" id="color-ink" data-bind="inkColor" />
+                    <div>
+                      <div class="field-label">Ink</div>
+                      <div class="color-hex" id="hex-ink">#1F2421</div>
+                    </div>
+                  </label>
+                  <label class="color-field" title="Accent and border color">
+                    <input class="color-input" type="color" id="color-accent" data-bind="accentColor" />
+                    <div>
+                      <div class="field-label">Accent</div>
+                      <div class="color-hex" id="hex-accent">#9A7B3E</div>
+                    </div>
+                  </label>
+                  <label class="color-field" title="Secondary muted text">
+                    <input class="color-input" type="color" id="color-muted" data-bind="mutedColor" />
+                    <div>
+                      <div class="field-label">Secondary</div>
+                      <div class="color-hex" id="hex-muted">#5C5951</div>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <div class="panel-section">
+                <h2 class="section-heading">Typography</h2>
+                <div class="field-group">
+                  <label class="field-label" for="select-font-title">Title &amp; Headings Font</label>
+                  <select class="field-select" id="select-font-title" data-bind="fontTitle">
+                    <option value="'Cinzel', Georgia, serif">Cinzel (Classical Serif)</option>
+                    <option value="'Cormorant Garamond', Georgia, serif">Cormorant Garamond (Editorial)</option>
+                    <option value="'Playfair Display', Georgia, serif">Playfair Display (Refined Serif)</option>
+                    <option value="'Lora', Georgia, serif">Lora (Book Serif)</option>
+                    <option value="'Plus Jakarta Sans', sans-serif">Plus Jakarta Sans (Modern Sans)</option>
+                    <option value="'DM Sans', sans-serif">DM Sans (Clean Sans)</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="select-font-name">Recipient Name Font</label>
+                  <select class="field-select" id="select-font-name" data-bind="fontName">
+                    <option value="'Cormorant Garamond', Georgia, serif">Cormorant Garamond (Classic)</option>
+                    <option value="'Pinyon Script', cursive">Pinyon Script (Calligraphy)</option>
+                    <option value="'Playfair Display', Georgia, serif">Playfair Display (Bold Serif)</option>
+                    <option value="'Cinzel', Georgia, serif">Cinzel (Formal Engraved)</option>
+                    <option value="'Lora', Georgia, serif">Lora (Timeless Serif)</option>
+                    <option value="'Plus Jakarta Sans', sans-serif">Plus Jakarta Sans (Modern)</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="select-font-body">Statement &amp; Body Font</label>
+                  <select class="field-select" id="select-font-body" data-bind="fontBody">
+                    <option value="'Cormorant Garamond', Georgia, serif">Cormorant Garamond</option>
+                    <option value="'Lora', Georgia, serif">Lora</option>
+                    <option value="'DM Sans', sans-serif">DM Sans</option>
+                    <option value="'Plus Jakarta Sans', sans-serif">Plus Jakarta Sans</option>
+                  </select>
+                </div>
+
+                <div class="range-group">
+                  <div class="range-header">
+                    <label class="field-label" for="range-title-size">Title Size</label>
+                    <span class="range-value tabular-nums" id="val-title-size">40px</span>
+                  </div>
+                  <input class="range-input" type="range" id="range-title-size" min="26" max="58" step="1" data-bind-num="titleSize" />
+                </div>
+
+                <div class="range-group">
+                  <div class="range-header">
+                    <label class="field-label" for="range-name-size">Recipient Name Size</label>
+                    <span class="range-value tabular-nums" id="val-name-size">64px</span>
+                  </div>
+                  <input class="range-input" type="range" id="range-name-size" min="38" max="92" step="1" data-bind-num="nameSize" />
+                </div>
+
+                <div class="range-group">
+                  <div class="range-header">
+                    <label class="field-label" for="range-body-size">Body Text Size</label>
+                    <span class="range-value tabular-nums" id="val-body-size">18px</span>
+                  </div>
+                  <input class="range-input" type="range" id="range-body-size" min="13" max="26" step="1" data-bind-num="bodySize" />
+                </div>
+
+                <div class="range-group">
+                  <div class="range-header">
+                    <label class="field-label" for="range-tracking">Title Letter Spacing</label>
+                    <span class="range-value tabular-nums" id="val-tracking">0.14em</span>
+                  </div>
+                  <input class="range-input" type="range" id="range-tracking" min="-0.03" max="0.28" step="0.01" data-bind-num="titleTracking" />
+                </div>
+              </div>
+
+              <div class="panel-section">
+                <h2 class="section-heading">Border &amp; Paper Texture</h2>
+                <div class="field-row">
+                  <div class="field-group">
+                    <label class="field-label" for="select-border">Frame Style</label>
+                    <select class="field-select" id="select-border" data-bind="borderStyle">
+                      <option value="double">Double Frame</option>
+                      <option value="ornate">Ornate Rule</option>
+                      <option value="hairline">Hairline Box</option>
+                      <option value="band">Bold Band</option>
+                      <option value="arch">Rounded Arch</option>
+                      <option value="none">Borderless</option>
+                    </select>
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="select-texture">Paper Finish</label>
+                    <select class="field-select" id="select-texture" data-bind="texture">
+                      <option value="cotton">Cotton Rag</option>
+                      <option value="parchment">Warm Parchment</option>
+                      <option value="linen">Fine Linen</option>
+                      <option value="matte">Clean Matte</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="range-group">
+                  <div class="range-header">
+                    <label class="field-label" for="range-border-width">Border Thickness</label>
+                    <span class="range-value tabular-nums" id="val-border-width">2px</span>
+                  </div>
+                  <input class="range-input" type="range" id="range-border-width" min="1" max="5" step="0.5" data-bind-num="borderWidth" />
+                </div>
+              </div>
+
+              <div class="panel-section">
+                <h2 class="section-heading">Visible Elements</h2>
+                <div class="toggle-list">
+                  <label class="toggle-row">
+                    <span class="toggle-label">Corner Ornaments</span>
+                    <span class="toggle-switch">
+                      <input type="checkbox" data-bind-bool="showCorners" />
+                      <span class="toggle-track"></span>
+                    </span>
+                  </label>
+                  <label class="toggle-row">
+                    <span class="toggle-label">Title Divider Rule</span>
+                    <span class="toggle-switch">
+                      <input type="checkbox" data-bind-bool="showDivider" />
+                      <span class="toggle-track"></span>
+                    </span>
+                  </label>
+                  <label class="toggle-row">
+                    <span class="toggle-label">Center Seal Emblem</span>
+                    <span class="toggle-switch">
+                      <input type="checkbox" data-bind-bool="showSeal" />
+                      <span class="toggle-track"></span>
+                    </span>
+                  </label>
+                  <label class="toggle-row">
+                    <span class="toggle-label">Date &amp; Certificate ID</span>
+                    <span class="toggle-switch">
+                      <input type="checkbox" data-bind-bool="showMeta" />
+                      <span class="toggle-track"></span>
+                    </span>
+                  </label>
+                  <label class="toggle-row">
+                    <span class="toggle-label">Script Signature Preview</span>
+                    <span class="toggle-switch">
+                      <input type="checkbox" data-bind-bool="showScriptSig" />
+                      <span class="toggle-track"></span>
+                    </span>
+                  </label>
+                </div>
+              </div>
+            </section>
+
+            <!-- TAB 4: SAVED DRAFTS -->
+            <section class="inspector-pane" data-pane="saved" aria-label="Saved certificates">
+              <div class="panel-section">
+                <h2 class="section-heading">Save Current Certificate</h2>
+                <div class="save-bar">
+                  <input class="field-input" id="draft-name-input" type="text" placeholder="Draft name (optional)" />
+                  <button type="button" class="btn btn-primary" id="btn-save-draft">Save</button>
+                </div>
+                <div id="draft-list" class="draft-list"></div>
+              </div>
+
+              <div class="panel-section">
+                <h2 class="section-heading">Project Backup</h2>
+                <div class="utility-actions">
+                  <button type="button" class="btn btn-secondary btn-block" id="btn-export-json">Export Settings (JSON)</button>
+                  <label class="btn btn-secondary btn-block" for="import-json-input">Import Settings (JSON)</label>
+                  <input class="sr-only" type="file" id="import-json-input" accept="application/json" />
+                  <button type="button" class="btn btn-danger-ghost btn-block" id="btn-reset-template">Reset to Template Defaults</button>
+                </div>
+              </div>
+            </section>
+          </div>
+        </aside>
+
+        <!-- Right Live Preview Stage -->
+        <section class="stage-column" aria-label="Live certificate preview">
+          <div class="stage-toolbar">
+            <div class="toolbar-group">
+              <button type="button" class="btn-icon" id="btn-undo" title="Undo (Ctrl+Z)" aria-label="Undo">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 7v6h6" />
+                  <path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13" />
+                </svg>
+              </button>
+              <button type="button" class="btn-icon" id="btn-redo" title="Redo (Ctrl+Y)" aria-label="Redo">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 7v6h-6" />
+                  <path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3L21 13" />
+                </svg>
+              </button>
+              <span class="toolbar-divider" aria-hidden="true"></span>
+              <span class="toolbar-meta" id="stage-dims-meta">
+                US Letter <span class="sep">·</span> 11 × 8.5 in <span class="sep">·</span> Landscape
+              </span>
+              <span class="toolbar-divider" aria-hidden="true"></span>
+              <button
+                type="button"
+                class="btn btn-ghost btn-sm"
+                id="btn-quick-orient"
+                title="Switch between Landscape and Portrait"
+                aria-label="Toggle page orientation"
+              >
+                Flip Orientation
+              </button>
+            </div>
+
+            <div class="toolbar-group">
+              <button type="button" class="btn-icon" id="btn-zoom-out" title="Zoom out" aria-label="Zoom out">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+              </button>
+              <span class="zoom-readout tabular-nums" id="zoom-readout">100%</span>
+              <button type="button" class="btn-icon" id="btn-zoom-in" title="Zoom in" aria-label="Zoom in">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+              </button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-zoom-fit">Fit</button>
+            </div>
+          </div>
+
+          <div class="stage-viewport" id="stage-viewport">
+            <div class="stage-scale-box" id="stage-scale-box">
+              <div class="stage-scale-inner" id="stage-scale-inner">
+                <!-- Live Certificate Sheet (HTML + CSS custom properties) -->
+                <article
+                  id="certificate-sheet"
+                  class="cert-sheet tpl-academic-honor"
+                  data-border="double"
+                  data-texture="cotton"
+                  data-dark="false"
+                  data-show-corners="true"
+                  data-show-divider="true"
+                  data-show-seal="true"
+                  data-show-meta="true"
+                  aria-label="Certificate preview"
+                >
+                  <div class="cert-frame-outer">
+                    <div class="cert-corners" id="cert-corners" aria-hidden="true"></div>
+                    <div class="cert-frame-inner">
+                      <div class="cert-header-band">
+                        <div class="cert-logo-slot" id="cert-logo-slot" hidden>
+                          <img class="cert-logo-img" id="cert-logo-img" alt="Organization logo" />
+                        </div>
+                        <p class="cert-org" data-edit="organization" contenteditable="true" spellcheck="false" title="Click to edit organization"></p>
+                        <div class="cert-title-block">
+                          <h1 class="cert-title" data-edit="title" contenteditable="true" spellcheck="false" title="Click to edit title"></h1>
+                          <div class="cert-divider" aria-hidden="true">
+                            <span class="cert-divider-line"></span>
+                            <span class="cert-divider-mark"></span>
+                            <span class="cert-divider-line"></span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="cert-body-band">
+                        <p class="cert-subtitle" data-edit="subtitle" contenteditable="true" spellcheck="false" title="Click to edit lead-in"></p>
+                        <p class="cert-recipient" data-edit="recipient" contenteditable="true" spellcheck="false" title="Click to edit recipient name"></p>
+                        <p class="cert-description" data-edit="description" contenteditable="true" title="Click to edit statement"></p>
+                      </div>
+
+                      <div class="cert-footer-band" id="cert-footer-band">
+                        <div class="cert-sig-block" id="cert-sig1-block">
+                          <div class="cert-sig-visual" id="cert-sig1-visual"></div>
+                          <div class="cert-sig-line"></div>
+                          <p class="cert-sig-name" data-edit="sig1Name" contenteditable="true" spellcheck="false"></p>
+                          <p class="cert-sig-title" data-edit="sig1Title" contenteditable="true" spellcheck="false"></p>
+                        </div>
+
+                        <div class="cert-center-seal" id="cert-center-seal"></div>
+
+                        <div class="cert-sig-block" id="cert-sig2-block">
+                          <div class="cert-sig-visual" id="cert-sig2-visual"></div>
+                          <div class="cert-sig-line"></div>
+                          <p class="cert-sig-name" data-edit="sig2Name" contenteditable="true" spellcheck="false"></p>
+                          <p class="cert-sig-title" data-edit="sig2Title" contenteditable="true" spellcheck="false"></p>
+                        </div>
+                      </div>
+
+                      <div class="cert-meta-strip" id="cert-meta-strip">
+                        <span>Issued <span data-edit="date" contenteditable="true" spellcheck="false"></span></span>
+                        <span class="cert-meta-sep" aria-hidden="true">·</span>
+                        <span>ID <span data-edit="certId" contenteditable="true" spellcheck="false"></span></span>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+
+          <div class="stage-footer-hint">
+            <span>Click any text on the certificate to edit directly</span>
+            <span class="sep" aria-hidden="true">·</span>
+            <span id="autosave-status">Saved locally</span>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Export / Download PDF Modal -->
+    <div class="modal-backdrop" id="export-modal" role="dialog" aria-modal="true" aria-labelledby="export-modal-title">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h2 class="modal-title" id="export-modal-title">Download Certificate PDF</h2>
+          <button type="button" class="btn-icon" data-close-modal="export-modal" aria-label="Close">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <div class="export-preview-frame">
+            <div class="export-preview-mount" id="export-preview-mount"></div>
+          </div>
+
+          <div class="export-spec-line tabular-nums" id="export-spec-line"></div>
+
+          <div class="field-group">
+            <label class="field-label" for="export-filename">File Name</label>
+            <input class="field-input" id="export-filename" type="text" placeholder="certificate" />
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label class="field-label" for="export-paper-select">Paper Size</label>
+              <select class="field-select" id="export-paper-select">
+                <option value="letter">US Letter (11 × 8.5 in)</option>
+                <option value="a4">A4 (297 × 210 mm)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="export-orientation-select">Orientation</label>
+              <select class="field-select" id="export-orientation-select">
+                <option value="landscape">Landscape</option>
+                <option value="portrait">Portrait</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="export-actions-stack">
+            <button type="button" class="btn btn-primary btn-lg btn-block" id="btn-download-pdf">
+              Download PDF File (300 DPI)
+            </button>
+            <div class="export-secondary-row">
+              <button type="button" class="btn btn-secondary" id="btn-print-pdf">
+                Print / Save Vector PDF
+              </button>
+              <button type="button" class="btn btn-secondary" id="btn-download-png">
+                Download PNG (300 DPI)
+              </button>
+            </div>
+          </div>
+
+          <p class="export-status" id="export-status" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Print Guide Modal -->
+    <div class="modal-backdrop" id="print-guide-modal" role="dialog" aria-modal="true" aria-labelledby="print-guide-title">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h2 class="modal-title" id="print-guide-title">Print &amp; PDF Guide</h2>
+          <button type="button" class="btn-icon" data-close-modal="print-guide-modal" aria-label="Close">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+        <div class="modal-body">
+          <ul class="print-guide-list">
+            <li class="print-guide-item">
+              <h3>Direct PDF File vs. Vector Print</h3>
+              <p>Use <strong>Download PDF File</strong> for a ready-to-share 300 DPI PDF sized to exact US Letter or A4 dimensions. Use <strong>Print / Save Vector PDF</strong> when sending directly to a local printer or press shop for native vector text.</p>
+            </li>
+            <li class="print-guide-item">
+              <h3>Recommended Printer Settings</h3>
+              <p>Set scale to <strong>100%</strong> (Actual Size), disable browser headers and footers, and enable <strong>Background Graphics</strong> so paper tones and metallic accents print faithfully.</p>
+            </li>
+            <li class="print-guide-item">
+              <h3>Paper Stock Recommendations</h3>
+              <p>For archival results, print on 160–250 gsm matte cotton cover stock or parchment paper. For dark designs like Midnight Gala, use a borderless inkjet or professional print shop.</p>
+            </li>
+            <li class="print-guide-item">
+              <h3>Customizing Templates in Code</h3>
+              <p>All templates live strictly in <code>css/templates.css</code> and <code>js/templates.js</code>. Edit colors, borders, or add new designs directly with plain HTML, CSS, and JavaScript.</p>
+            </li>
+          </ul>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-primary" data-close-modal="print-guide-modal">Got it</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+    <!-- Modular Vanilla JavaScript -->
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,150 @@
+/* ==========================================================================
+   FOLIO PRESS — DESIGN TOKENS
+   Centralized CSS custom properties for the studio UI.
+   Edit values here to restyle the entire workspace consistently.
+   ========================================================================== */
+
+:root {
+  /* Studio Surfaces (60-30-10 archival printmaker palette) */
+  --ui-bg-desk: #ECEAE4;
+  --ui-bg-desk-dot: rgba(24, 24, 27, 0.055);
+  --ui-bg-panel: #FFFFFF;
+  --ui-bg-subtle: #F7F6F2;
+  --ui-bg-hover: #F0EFEA;
+  --ui-bg-active: #E8E6DF;
+
+  /* Borders & Hairlines */
+  --ui-border: #DFDCD3;
+  --ui-border-strong: #C9C4B8;
+
+  /* Ink & Text */
+  --ui-ink: #1A1917;
+  --ui-ink-secondary: #524F49;
+  --ui-ink-muted: #767268;
+  --ui-ink-inverse: #FFFFFF;
+
+  /* Disciplined Accent (Deep Prussian Ink) */
+  --ui-accent: #1E3A5F;
+  --ui-accent-hover: #162C49;
+  --ui-accent-soft: #EEF2F7;
+  --ui-accent-ring: rgba(30, 58, 95, 0.22);
+
+  /* Semantic States */
+  --ui-danger: #9B2C2C;
+  --ui-danger-soft: #FDF2F2;
+  --ui-success: #1F5B42;
+
+  /* Studio Typography (strictly 2 + 1 fonts) */
+  --ui-font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --ui-font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --ui-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Type Scale */
+  --ui-text-xs: 0.75rem;     /* 12px */
+  --ui-text-sm: 0.8125rem;   /* 13px */
+  --ui-text-base: 0.875rem;  /* 14px */
+  --ui-text-md: 0.9375rem;   /* 15px */
+  --ui-text-lg: 1.125rem;    /* 18px */
+  --ui-text-xl: 1.375rem;    /* 22px */
+
+  /* Layout Dimensions */
+  --ui-header-height: 60px;
+  --ui-sidebar-width: 380px;
+  --ui-toolbar-height: 48px;
+
+  /* Radii */
+  --ui-radius-xs: 4px;
+  --ui-radius-sm: 6px;
+  --ui-radius-md: 10px;
+  --ui-radius-lg: 14px;
+
+  /* Shadows (single-elevation depth) */
+  --ui-shadow-sheet:
+    0 1px 2px rgba(24, 24, 27, 0.06),
+    0 12px 32px rgba(24, 24, 27, 0.11),
+    0 28px 56px rgba(24, 24, 27, 0.07);
+  --ui-shadow-modal:
+    0 16px 48px rgba(24, 24, 27, 0.18),
+    0 4px 12px rgba(24, 24, 27, 0.08);
+  --ui-shadow-thumb: 0 2px 6px rgba(24, 24, 27, 0.07);
+
+  /* Motion */
+  --ui-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ui-duration: 180ms;
+
+  /* Layers */
+  --z-stage: 1;
+  --z-toolbar: 10;
+  --z-sidebar: 20;
+  --z-header: 30;
+  --z-modal: 50;
+  --z-toast: 60;
+}
+
+/* Base Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--ui-bg-desk);
+  color: var(--ui-ink);
+  font-family: var(--ui-font-body);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, p, figure {
+  margin: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ui-accent);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
